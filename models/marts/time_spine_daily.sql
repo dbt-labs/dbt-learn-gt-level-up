@@ -27,4 +27,3 @@ select *
 from final
 where date_day > dateadd(year, -5, current_date())  -- Keep recent dates only
   and date_day < dateadd(day, 30, current_date())
-
