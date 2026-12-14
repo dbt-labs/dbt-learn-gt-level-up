@@ -61,3 +61,26 @@ models:
        expr: amount
        percentile: 99.0
        percentile_type: discrete
+      # Ratio type metric
+     - name: avg_order_value
+       label: Average order value
+       description: Average value of each order
+       type: ratio
+       numerator: order_total
+       denominator: order_count
+      # Cumulative type metrics
+     - name: cumulative_order_amount_mtd
+       label: Cumulative order amount MTD
+       description: The month to date value of all orders
+       type: cumulative
+       grain_to_date: month
+       input_metric: order_total
+      # Derived metric
+     - name: pct_of_orders_that_are_large
+       label: Percent of orders that are large
+       description: Percent of orders that are large
+       type: derived
+       expr: large_orders / order_count
+       input_metrics:
+         - name: large_orders
+         - name: order_count
