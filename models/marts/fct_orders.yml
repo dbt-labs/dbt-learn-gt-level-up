@@ -1,5 +1,8 @@
 models:
  - name: fct_orders
+   config:
+      group: marketing
+      access: public
    semantic_model:
      enabled: true
      name: orders
