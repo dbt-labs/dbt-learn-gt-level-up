@@ -78,3 +78,9 @@ models:
        input_metrics:
          - name: large_orders
          - name: order_count
+     - name: avg_revenue_per_customer
+       label: Average revenue per customer
+       description: Total order revenue in USD divided by the number of distinct customers who placed an order in the selected period.
+       type: ratio
+       numerator: order_total
+       denominator: customers_with_orders
