@@ -66,6 +66,12 @@ models:
        type: ratio
        numerator: order_total
        denominator: order_count
+     - name: avg_revenue_per_customer
+       label: Average revenue per customer
+       description: Average revenue per each customer
+       type: ratio
+       numerator: order_total
+       denominator: customers_with_orders
 
       # Cumulative type metrics
      - name: cumulative_order_amount_mtd
