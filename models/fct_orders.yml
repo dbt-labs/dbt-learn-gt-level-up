@@ -1,0 +1,26 @@
+#models/marts/fct_orders.yml
+models:
+  - name: fct_orders
+    description: |
+      Order fact table. This table's grain is one row per order.
+    semantic_model:
+      enabled: true
+      name: orders
+      
+    agg_time_dimension: order_date
+    columns:
+      # Entities
+      - name: order_id
+        entity:
+          type: primary
+          name: order_id
+      - name: customer_id
+        entity:
+          name: customer
+          type: foreign
+      # Newly added - Dimensions      
+      - name: order_date
+        granularity: day
+        dimension:
+          type: time
+       
